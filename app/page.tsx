@@ -14,7 +14,7 @@ export default function Home() {
   const [dataVersion, setDataVersion] = useState(0);
 
   return (
-    <main className="min-h-dvh pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-4">
+    <main className="min-h-dvh pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-4">
       <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6">
         <header className="flex bg-backgroundSecondary/60 p-3 sm:p-4 rounded-xl items-center justify-between gap-3 border border-borderPrimary">
           <div className="flex items-center gap-3 min-w-0">

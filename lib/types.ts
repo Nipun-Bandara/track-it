@@ -16,3 +16,10 @@ export interface Target {
   description: string;
   createdAt: number;
 }
+
+export interface Countdown {
+  id: string;
+  title: string;
+  date: string; // "YYYY-MM-DD"
+  createdAt: number;
+}

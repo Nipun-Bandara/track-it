@@ -9,6 +9,8 @@ A daily habit and progress tracker built as an installable **PWA** (Progressive 
 - **Daily checklist**: tick off each activity per day; it scrolls to today automatically.
 - **Monthly activities**: each month has its own list, and you can copy last month's list in one tap.
 - **Main targets**: long-term, text-based goals.
+- **Countdowns**: give an event a title and a date and see how many days are left (or how long ago it was).
+- **Tabbed navigation**: Habits, Progress, Targets and Countdowns, with a bottom tab bar on phones.
 - **Charts**: daily, weekly and per-activity completion (Recharts).
 - **Backup / restore**: the drive icon in the header saves a `.json` backup (on iPhone it opens the share sheet, so you can pick "Save to Files" or iCloud) and restores from one.
 - **Works offline** once installed, with light and dark themes.

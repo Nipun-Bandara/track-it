@@ -1,5 +1,5 @@
 // All data lives on the device in localStorage. No server, no account.
-import type { Activity, DailyLog, Target } from "./types";
+import type { Activity, Countdown, DailyLog, Target } from "./types";
 
 const STORAGE_KEY = "track-it:data";
 
@@ -8,9 +8,16 @@ interface Data {
   activities: Activity[];
   logs: DailyLog[]; // only "done" entries are stored
   targets: Target[];
+  countdowns: Countdown[];
 }
 
-const empty = (): Data => ({ version: 1, activities: [], logs: [], targets: [] });
+const empty = (): Data => ({
+  version: 1,
+  activities: [],
+  logs: [],
+  targets: [],
+  countdowns: [],
+});
 
 function read(): Data {
   try {
@@ -125,6 +132,40 @@ export function deleteTarget(id: string) {
   write(data);
 }
 
+// ---------- Countdowns ----------
+
+export function getCountdowns(): Countdown[] {
+  return read().countdowns;
+}
+
+export function addCountdown(title: string, date: string): Countdown {
+  const data = read();
+  const countdown: Countdown = { id: newId(), title, date, createdAt: Date.now() };
+  data.countdowns.push(countdown);
+  write(data);
+  return countdown;
+}
+
+export function updateCountdown(
+  id: string,
+  title: string,
+  date: string,
+): Countdown | undefined {
+  const data = read();
+  const countdown = data.countdowns.find((c) => c.id === id);
+  if (!countdown) return undefined;
+  countdown.title = title;
+  countdown.date = date;
+  write(data);
+  return countdown;
+}
+
+export function deleteCountdown(id: string) {
+  const data = read();
+  data.countdowns = data.countdowns.filter((c) => c.id !== id);
+  write(data);
+}
+
 // ---------- Backup ----------
 
 export function exportData(): string {
@@ -137,7 +178,8 @@ export function importData(json: string) {
     !parsed ||
     !Array.isArray(parsed.activities) ||
     !Array.isArray(parsed.logs) ||
-    !Array.isArray(parsed.targets)
+    !Array.isArray(parsed.targets) ||
+    (parsed.countdowns !== undefined && !Array.isArray(parsed.countdowns))
   ) {
     throw new Error("This file is not a Track It backup.");
   }
