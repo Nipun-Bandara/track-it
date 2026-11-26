@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-backgroundSecondary: var(--background-secondary);
+  --color-sidebar: var(--sidebar);
+  --color-input: var(--input);
+  --color-btnHoverText: var(--btn-hover-text);
+  --color-textPrimary: var(--text-primary);
+  --color-textSecondary: var(--text-secondary);
+  --color-textLoop: var(--text-loop);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-hover: var(--hover);
+  --color-hoverPrimary: var(--hover-primary);
+  --color-borderPrimary: var(--border-primary);
+
+  --font-sans: var(--font-geist-sans), -apple-system, system-ui, sans-serif;
+}
+
+.light {
+  --background: #f2f3f7;
+  --foreground: #140033;
+
+  --background-secondary: rgba(255, 255, 255, 1);
+
+  --sidebar: oklch(92.2% 0 0);
+
+  --input: oklch(96.7% 0.001 286.375);
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #475569;
+  --text-loop: #cbd3e2;
+
+  --primary: #0c8d62;
+  --secondary: #10bc83;
+  --hover: #14eba3;
+
+  --hover-primary: #f4f4f5;
+  --btn-hover-text: #f7f6ff;
+
+  --border-primary: #e7ebf3;
+}
+
+.dark {
+  --background: #0b0b0d;
+  --foreground: #f5f5fa;
+
+  --background-secondary: rgba(0, 0, 0, 1);
+
+  --sidebar: oklch(26.9% 0 0);
+
+  --input: oklch(21% 0.006 285.885);
+
+  --text-primary: #f7f6ff;
+  --text-secondary: #e2e8f0;
+  --text-loop: #2d2a35;
+
+  --primary: #0c8d62;
+  --secondary: #10bc83;
+  --hover: #14eba3;
+
+  --hover-primary: #222125;
+  --btn-hover-text: #0a0a0a;
+
+  --border-primary: #403d46;
+}
+
+html, body, * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+button {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* Row actions (edit/delete): always shown on touch screens, revealed on hover with a mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .hover-reveal {
+    opacity: 0;
+  }
+  .group:hover .hover-reveal,
+  .hover-reveal:focus-within {
+    opacity: 1;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
